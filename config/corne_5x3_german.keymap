@@ -19,36 +19,36 @@
 
 / {
     macros {
-        umlaut_a: umlaut_a {
+        umlaut_a_lower: umlaut_a_lower {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp Y &kp A>;
         };
-        umlaut_o: umlaut_o {
+        umlaut_o_lower: umlaut_o_lower {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp O &kp L>;
         };
-        umlaut_u: umlaut_u {
+        umlaut_u_lower: umlaut_u_lower {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp U &kp J>;
         };
-        umlaut_A: umlaut_A {
+        umlaut_a_upper: umlaut_a_upper {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_press &kp LSHFT>
                      , <&macro_tap &kp Y &kp A>
                      , <&macro_release &kp LSHFT>;
         };
-        umlaut_O: umlaut_O {
+        umlaut_o_upper: umlaut_o_upper {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_press &kp LSHFT>
                      , <&macro_tap &kp O &kp L>
                      , <&macro_release &kp LSHFT>;
         };
-        umlaut_U: umlaut_U {
+        umlaut_u_upper: umlaut_u_upper {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_press &kp LSHFT>
@@ -125,7 +125,7 @@
             // | !  | ?  | /  | =  | +  |   | _  | |  | ~  | `  | '  |
             //                    | GUI |      | SPC |   | RET |     | ALT |
             bindings = <
-&umlaut_a  &umlaut_o  &umlaut_u  &eszett   &umlaut_A        &umlaut_O  &umlaut_U  &euro     &pound    &yen
+&umlaut_a_lower  &umlaut_o_lower  &umlaut_u_lower  &eszett   &umlaut_a_upper        &umlaut_o_upper  &umlaut_u_upper  &euro     &pound    &yen
 &kp N1     &kp N2     &kp N3     &kp N4     &kp N5           &kp N6     &kp N7     &kp N8     &kp N9     &kp N0
 &kp EXCL   &kp QMARK  &kp FSLH   &kp EQUAL  &kp PLUS        &kp UNDER  &kp PIPE   &kp TILDE  &kp GRAVE  &kp SQT
                                                           &kp LGUI   &trans     &kp SPACE  &kp RET    &trans     &kp RALT
