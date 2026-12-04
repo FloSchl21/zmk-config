@@ -1,0 +1,90 @@
+/*
+ * Corne 5x3 (5 Spalten x 3 Reihen + 3 Daumentasten)
+ * Deutsch (QWERTZ) mit Home-Row-Mods
+ *
+ * Home-Row-Mods (tap = Buchstabe, hold = Modifier):
+ *   A = LCTRL   S = LSHFT   D = LALT   F = LGUI   G = LGUI
+ *   H = RCTRL   J = RSHFT   K = RALT   L = RGUI   Ö = RGUI
+ *
+ * Hinweis: corne.dtsi muss auf das 5-Spalten-Layout umgestellt werden:
+ *   zmk,physical-layout = &foostan_corne_5col_layout;
+ */
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            display-name = "BAS";
+            // 5 Spalten x 3 Reihen + 3 Daumentasten
+            // | Q  | W  | E  | R  | T  |   | Z  | U  | I  | O  | P  |
+            // | A  | S  | D  | F  | G  |   | H  | J  | K  | L  | Ö  |
+            // | Y  | X  | C  | V  | B  |   | N  | M  | ,  | .  | -  |
+            //                    | GUI | LWR | SPC |   | RET | RAI | ALT |
+            bindings = <
+&kp Q      &kp W      &kp E      &kp R      &kp T          &kp Z      &kp U      &kp I      &kp O      &kp P
+&lt 200 &kp A &kp LCTRL
+&lt 200 &kp S &kp LSHFT
+&lt 200 &kp D &kp LALT
+&lt 200 &kp F &kp LGUI
+&lt 200 &kp G &kp LGUI
+                                                          &lt 200 &kp H &kp RCTRL
+&lt 200 &kp J &kp RSHFT
+&lt 200 &kp K &kp RALT
+&lt 200 &kp L &kp RGUI
+&lt 200 &kp O &kp RGUI
+// Hinweis: Ö-Taste = &kp O (Umlaut über Doppeltaste o+l in RAI)
+&kp Y      &kp X      &kp C      &kp V      &kp B          &kp N      &kp M      &kp COMMA  &kp DOT    &kp MINUS
+                                                          &kp LGUI   &mo 1      &kp SPACE  &kp RET    &mo 2      &kp RALT
+            >;
+        };
+
+        lower_layer {
+            display-name = "LOW";
+            // | 1  | 2  | 3  | 4  | 5  |   | 6  | 7  | 8  | 9  | 0  |
+            // | @  | #  | $  | %  | &  |   | (  | )  | [  | ]  | {  |
+            // | !  | ?  | /  | =  | +  |   | _  | |  | ~  | `  | '  |
+            //                    | GUI |      | SPC |   | RET |     | ALT |
+            bindings = <
+&kp N1     &kp N2     &kp N3     &kp N4     &kp N5          &kp N6     &kp N7     &kp N8     &kp N9     &kp N0
+&kp AT     &kp HASH   &kp DLLR   &kp PRCNT  &kp AMPS        &kp LPAR   &kp RPAR   &kp LBKT   &kp RBKT   &kp LBRC
+&kp EXCL   &kp QMARK  &kp FSLH   &kp EQUAL  &kp PLUS        &kp UNDER  &kp PIPE   &kp TILDE  &kp GRAVE  &kp SQT
+                                                          &kp LGUI   &trans     &kp SPACE  &kp RET    &trans     &kp RALT
+            >;
+        };
+
+        raise_layer {
+            display-name = "RAI";
+            // | ä  | ö  | ü  | ß  | Ä  |   | Ö  | Ü  | €  | £  | ¥  |
+            // | 1  | 2  | 3  | 4  | 5  |   | 6  | 7  | 8  | 9  | 0  |
+            // | !  | ?  | /  | =  | +  |   | _  | |  | ~  | `  | '  |
+            //                    | GUI |      | SPC |   | RET |     | ALT |
+            //
+            // Umlaute als Doppeltasten-Sequenzen (ZMK &macro):
+            //   ä = y+a   ö = o+l   ü = u+j   Ä = y+A   Ö = o+L   Ü = u+J
+            //   ß = s+s   € = e+u+r+o   £ = l+i+s+t   ¥ = y+e+n
+            bindings = <
+&macro 200 &kp Y &kp A
+&macro 200 &kp O &kp L
+&macro 200 &kp U &kp J
+&macro 200 &kp S &kp S
+&macro 200 &kp Y &kp A &kp LSHFT
+&macro 200 &kp O &kp L &kp LSHFT
+&macro 200 &kp U &kp J &kp LSHFT
+&macro 200 &kp E &kp U &kp R &kp O
+&macro 200 &kp L &kp I &kp S &kp T
+&macro 200 &kp Y &kp E &kp N
+&kp N1      &kp N2      &kp N3      &kp N4      &kp N5          &kp N6     &kp N7     &kp N8     &kp N9     &kp N0
+&kp EXCL    &kp QMARK   &kp FSLH    &kp EQUAL   &kp PLUS        &kp UNDER  &kp PIPE   &kp TILDE  &kp GRAVE  &kp SQT
+                                                          &kp LGUI   &trans     &kp SPACE  &kp RET    &trans     &kp RALT
+            >;
+        };
+
+        extra_1 { status = "reserved"; };
+        extra_2 { status = "reserved"; };
+        extra_3 { status = "reserved"; };
+    };
+};

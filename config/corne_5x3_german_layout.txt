@@ -1,0 +1,31 @@
+Corne 5x3 (5 Spalten x 3 Reihen + 3 Daumentasten) - Deutsch QWERTZ
+=================================================================
+
+Default Layer (BAS):
+
+  LINKS                                    RECHTS
+  | Q  | W  | E  | R  | T  |               | Z  | U  | I  | O  | P  |
+  | A  | S  | D  | F  | G  |               | H  | J  | K  | L  | Ö  |
+  | Y  | X  | C  | V  | B  |               | N  | M  | ,  | .  | -  |
+                    | GUI | LWR | SPC |               | RET | RAI | ALT |
+
+Home-Row-Mods (tap = Buchstabe, hold = Modifier):
+  A = LCTRL   S = LSHFT   D = LALT   F = LGUI   G = LGUI
+  H = RCTRL   J = RSHFT   K = RALT   L = RGUI   Ö = RGUI
+
+Lower Layer (LOW) - &mo 1 (Daumentaste links):
+  | 1  | 2  | 3  | 4  | 5  |               | 6  | 7  | 8  | 9  | 0  |
+  | @  | #  | $  | %  | &  |               | (  | )  | [  | ]  | {  |
+  | !  | ?  | /  | =  | +  |               | _  | |  | ~  | `  | '  |
+
+Raise Layer (RAI) - &mo 2 (Daumentaste rechts):
+  | ä  | ö  | ü  | ß  | Ä  |               | Ö  | Ü  | €  | £  | ¥  |
+  | 1  | 2  | 3  | 4  | 5  |               | 6  | 7  | 8  | 9  | 0  |
+  | !  | ?  | /  | =  | +  |               | _  | |  | ~  | `  | '  |
+
+Umlaute als Doppeltasten-Sequenzen (ZMK &macro):
+  ä = y+a   ö = o+l   ü = u+j
+  Ä = y+A   Ö = o+L   Ü = u+J
+  ß = s+s   € = e+u+r+o   £ = l+i+s+t   ¥ = y+e+n
+
+Hinweis: exakte &macro-Syntax gegen ZMK-Doku prüfen.
