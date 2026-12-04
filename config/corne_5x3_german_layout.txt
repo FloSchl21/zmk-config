@@ -26,6 +26,6 @@ Raise Layer (RAI) - &mo 2 (Daumentaste rechts):
 Umlaute als Doppeltasten-Sequenzen (ZMK &macro):
   ä = y+a   ö = o+l   ü = u+j
   Ä = y+A   Ö = o+L   Ü = u+J
-  ß = s+s   € = e+u+r+o   £ = l+i+s+t   ¥ = y+e+n
+  ß = s+x   € = e+u+r+o   £ = l+i+s+t   ¥ = y+e+n
 
 Hinweis: exakte &macro-Syntax gegen ZMK-Doku prüfen.
