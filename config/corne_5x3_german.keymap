@@ -82,7 +82,7 @@
 
         default_layer {
             display-name = "BAS";
-            // 5 Spalten x 3 Reihen + 3 Daumentasten
+            // 5 Spalten x 3 Reihen + 3 Daumentasten (10 Bindings pro Zeile)
             // | Q  | W  | E  | R  | T  |   | Z  | U  | I  | O  | P  |
             // | A  | S  | D  | F  | G  |   | H  | J  | K  | L  | Ö  |
             // | Y  | X  | C  | V  | B  |   | N  | M  | ,  | .  | -  |
