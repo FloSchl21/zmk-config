@@ -1,18 +1,20 @@
 /*
  * Corne 5x3 (5 Spalten x 3 Reihen + 3 Daumentasten pro Seite)
- * Für Rechner-Layout DEUTSCH (Mac: "Deutsch"; Linux: kb_layout de, Variante mac)
- * Keycodes aus keymap_german_mac_iso_zmk.h
+ * QWERTZ-Anordnung, Rechner-Layout ENGLISCH:
+ *   Linux (Hyprland): kb_layout = us, kb_variant = altgr-intl
+ *   Mac: Eingabequelle "U.S. International – PC"
  *
  * Home-Row-Mods (tippen = Buchstabe, halten = Modifier):
- *   A = CTRL   S = SHIFT  D = ALT/OPT  F = CMD   G = CMD
- *   H = CTRL   J = SHIFT  K = ALT/OPT  L = CMD   Ö = CMD
+ *   A = CTRL   S = SHIFT  D = ALT   F = GUI   G = GUI
+ *   H = CTRL   J = SHIFT  K = ALT   L = GUI   ; = GUI
  *
- * Mittlere Daumentasten: tippen = Shift für den nächsten Buchstaben,
- *                        halten = LOW (links) / RAI (rechts)
- * LOW + RAI gleichzeitig halten = ADJ (Bluetooth, Bootloader)
+ * Daumen: GUI | LOW (halten) / Shift (tippen) | Leertaste
+ *         Enter | RAI (halten) / Shift (tippen) | Backspace
+ * LOW + RAI gleichzeitig halten = ADJ (F-Tasten, Bluetooth, Bootloader)
  *
- * Umlaut-Kombos (beide Tasten gleichzeitig, nur im Basis-Layer):
+ * Umlaute nur als Kombos (beide Tasten gleichzeitig):
  *   a+y = ä   u+j = ü   o+l = ö   s+x = ß
+ *   Großbuchstaben: vorher mittlere Daumentaste antippen
  *
  * Positionen: Reihe 1 = 0-9, Reihe 2 = 10-19, Reihe 3 = 20-29, Daumen = 30-35
  */
@@ -21,12 +23,17 @@
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/outputs.h>
-#include "keymap_german_mac_iso_zmk.h"
 
 #define BAS 0
 #define LOW 1
 #define RAI 2
 #define ADJ 3
+
+#define AE  RA(Q)
+#define OE  RA(P)
+#define UE  RA(Y)
+#define SZ  RA(S)
+#define EUR RA(N5)
 
 / {
     chosen {
@@ -68,10 +75,10 @@
 
     combos {
         compatible = "zmk,combos";
-        combo_ae { timeout-ms = <50>; key-positions = <10 20>; layers = <BAS>; bindings = <DE_ADIA>; };
-        combo_ue { timeout-ms = <50>; key-positions = <6 16>;  layers = <BAS>; bindings = <DE_UDIA>; };
-        combo_oe { timeout-ms = <50>; key-positions = <8 18>;  layers = <BAS>; bindings = <DE_ODIA>; };
-        combo_ss { timeout-ms = <50>; key-positions = <11 21>; layers = <BAS>; bindings = <DE_SS>; };
+        combo_ae { timeout-ms = <50>; key-positions = <10 20>; layers = <BAS>; bindings = <&kp AE>; };
+        combo_ue { timeout-ms = <50>; key-positions = <6 16>;  layers = <BAS>; bindings = <&kp UE>; };
+        combo_oe { timeout-ms = <50>; key-positions = <8 18>;  layers = <BAS>; bindings = <&kp OE>; };
+        combo_ss { timeout-ms = <50>; key-positions = <11 21>; layers = <BAS>; bindings = <&kp SZ>; };
     };
 
     conditional_layers {
@@ -88,53 +95,53 @@
         default_layer {
             display-name = "BAS";
             // | Q  | W  | E  | R  | T  |   | Z  | U  | I  | O  | P  |
-            // | A  | S  | D  | F  | G  |   | H  | J  | K  | L  | Ö  |
+            // | A  | S  | D  | F  | G  |   | H  | J  | K  | L  | ;  |
             // | Y  | X  | C  | V  | B  |   | N  | M  | ,  | .  | -  |
-            //           | CMD | LWR/⇧ | SPC |   | RET | RAI/⇧ | BSPC |
+            //           | GUI | LOW/⇧ | SPC |   | RET | RAI/⇧ | BSPC |
             bindings = <
-DE_Q          DE_W          DE_E         DE_R         DE_T             DE_Z         DE_U          DE_I         DE_O          DE_P
+&kp Q         &kp W         &kp E        &kp R        &kp T            &kp Z        &kp U         &kp I        &kp O         &kp P
 &hml LCTRL A  &hml LSHFT S  &hml LALT D  &hml LGUI F  &hml LGUI G      &hmr RCTRL H &hmr RSHFT J  &hmr LALT K  &hmr RGUI L   &hmr RGUI SEMI
-DE_Y          DE_X          DE_C         DE_V         DE_B             DE_N         DE_M          DE_COMM      DE_DOT        DE_MINS
+&kp Y         &kp X         &kp C        &kp V        &kp B            &kp N        &kp M         &kp COMMA    &kp DOT       &kp MINUS
                             &kp LGUI     &lt_sk LOW LSHFT  &kp SPACE   &kp RET      &lt_sk RAI LSHFT  &kp BSPC
             >;
         };
 
         lower_layer {
             display-name = "LOW";
-            // | 1  | 2  | 3  | 4  | 5  |   | 6  | 7  | 8  | 9  | 0  |
-            // | @  | #  | $  | %  | &  |   | (  | )  | [  | ]  | {  |
-            // | !  | ?  | /  | =  | +  |   | _  | |  | ~  | `  | '  |
+            // | 1    | 2    | 3    | 4    | 5    |   | 6    | 7    | 8    | 9    | 0     |
+            // | ESC  | TAB  | DEL  | PGUP | HOME |   | ←    | ↓    | ↑    | →    | PRINT |
+            // | CAPW | VOL- | VOL+ | PGDN | END  |   | PREV | PLAY | NEXT | MUTE |       |
             bindings = <
-DE_1       DE_2       DE_3       DE_4       DE_5            DE_6       DE_7       DE_8       DE_9       DE_0
-DE_AT      DE_HASH    DE_DLR     DE_PERC    DE_AMPR         DE_LPRN    DE_RPRN    DE_LBRC    DE_RBRC    DE_LCBR
-DE_EXCL    DE_QUES    DE_SLSH    DE_EQL     DE_PLUS         DE_UNDS    DE_PIPE    DE_TILD    DE_GRV     DE_QUOT
-                      &trans     &trans     &trans          &trans     &trans     &trans
+&kp N1      &kp N2         &kp N3         &kp N4     &kp N5          &kp N6      &kp N7      &kp N8      &kp N9     &kp N0
+&kp ESC     &kp TAB        &kp DEL        &kp PG_UP  &kp HOME        &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT  &kp PSCRN
+&caps_word  &kp C_VOL_DN   &kp C_VOL_UP   &kp PG_DN  &kp END         &kp C_PREV  &kp C_PP    &kp C_NEXT  &kp C_MUTE &none
+                           &trans         &trans     &trans          &trans      &trans      &trans
             >;
         };
 
         raise_layer {
             display-name = "RAI";
-            // | ä   | ö   | ü   | ß   | Ä   |   | Ö    | Ü    | €  | ¥   | °    |
-            // | ESC | TAB | DEL | HOME| END |   | ←    | ↓    | ↑  | →   | PGUP |
-            // | ;   | :   | "   | \   | ^   |   | }    | <    | >  | *   | PGDN |
+            // | !  | @  | #  | $  | %  |   | ^  | &  | *  | (  | )  |
+            // | `  | '  | "  | /  | €  |   | -  | =  | [  | ]  | \  |
+            // | ~  | <  | >  | ?  |    |   | _  | +  | {  | }  | |  |
             bindings = <
-DE_ADIA    DE_ODIA    DE_UDIA    DE_SS      &kp LS(APOS)    &kp LS(SEMI) &kp LS(LBKT) DE_EURO DE_YEN   DE_DEG
-&kp ESC    &kp TAB    &kp DEL    &kp HOME   &kp END         &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT  &kp PG_UP
-DE_SCLN    DE_COLN    DE_DQUO    DE_BSLS    DE_CARET        DE_RCBR    DE_LABK    DE_RABK    DE_ASTR    &kp PG_DN
+&kp EXCL   &kp AT     &kp HASH   &kp DLLR   &kp PRCNT       &kp CARET  &kp AMPS   &kp STAR   &kp LPAR   &kp RPAR
+&kp GRAVE  &kp SQT    &kp DQT    &kp FSLH   &kp EUR         &kp MINUS  &kp EQUAL  &kp LBKT   &kp RBKT   &kp BSLH
+&kp TILDE  &kp LT     &kp GT     &kp QMARK  &none           &kp UNDER  &kp PLUS   &kp LBRC   &kp RBRC   &kp PIPE
                       &trans     &trans     &trans          &trans     &trans     &trans
             >;
         };
 
         adjust_layer {
             display-name = "ADJ";
-            // | BT0 | BT1 | BT2 | BT3 | BT4 |   |     |     |     |     | BTCLR |
-            // | USB | BLE |     |     |     |   |     |     |     |     |       |
-            // | RST | BOOT|     |     |     |   |     |     |     | BOOT| RST   |
+            // | BT0 | BT1 | BT2 | BT3 | BT4 |   | F1  | F2  | F3  | F4  | BTCLR  |
+            // | USB | BLE |     |     |     |   | F5  | F6  | F7  | F8  | STUDIO |
+            // | RST | BOOT|     |     |     |   | F9  | F10 | F11 | F12 | BOOT   |
             bindings = <
-&bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &none  &none  &none  &none        &bt BT_CLR
-&out OUT_USB   &out OUT_BLE   &none         &none         &none             &none  &none  &none  &none        &none
-&sys_reset     &bootloader    &none         &none         &none             &none  &none  &none  &bootloader  &sys_reset
-                              &trans        &trans        &trans            &trans &trans &trans
+&bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4      &kp F1  &kp F2   &kp F3   &kp F4   &bt BT_CLR
+&out OUT_USB   &out OUT_BLE   &none         &none         &none             &kp F5  &kp F6   &kp F7   &kp F8   &studio_unlock
+&sys_reset     &bootloader    &none         &none         &none             &kp F9  &kp F10  &kp F11  &kp F12  &bootloader
+                              &trans        &trans        &trans            &trans  &trans   &trans
             >;
         };
 
